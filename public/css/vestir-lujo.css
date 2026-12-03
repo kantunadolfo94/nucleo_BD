@@ -1,0 +1,21 @@
+/* Fuente clásica con serifas para el encabezado de gala */
+@import url('https://googleapis.com');
+
+:root {
+  /* Sobrescribimos la paleta azul neón por Dorado Champagne */
+  --fondo: #090b10;
+  --fondo-2: #0f1219;
+  --panel: #141824;
+  --borde: rgba(212, 175, 55, 0.28);
+  --neon: #d4af37;
+  --neon-suave: #f3d060;
+  --neon-glow: rgba(212, 175, 55, 0.42);
+  --texto: #faf8f2;
+  --texto-tenue: #a8a29e;
+}
+
+/* Título principal con estilo de zapatería de lujo */
+h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.6px;
+}
