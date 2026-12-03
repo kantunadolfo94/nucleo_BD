@@ -3,148 +3,182 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Casuales | SneakShop — Módulo de Calzado Casual</title>
-  <meta name="description" content="Vista del módulo de calzado casual en SneakShop. Consulta el catálogo y gestiona productos." />
+  <title>Casuales | SneakShop — Domingo en la ciudad</title>
+  <meta name="description" content="Calzado casual en SneakShop: sneakers, mocasines, slip-on y más. Catálogo, existencias y registro de modelos." />
+  <meta name="theme-color" content="#F3EDE3" />
   <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/casuales.css" />
 </head>
 <body>
 
-  <!-- ==================== ENCABEZADO ==================== -->
-  <header class="encabezado" id="encabezado">
-    <a class="logo" href="/">
-      <img src="/images/logo.svg" alt="Logotipo SneakShop" class="logo__img" />
-      <span class="logo__texto">SNEAK<em>SHOP</em></span>
+  <!-- ==================== BARRA SUPERIOR ==================== -->
+  <header class="cs-top">
+    <a class="cs-marca" href="/" aria-label="Volver al inicio de SneakShop">
+      <img src="/images/logo.svg" alt="" />
+      <span>Sneak<b>Shop</b></span>
     </a>
 
-    <nav class="menu" id="menu" aria-label="Menú principal">
+    <nav class="cs-nav" id="cs-nav" aria-label="Categorías">
       <a href="/">Inicio</a>
       <a href="/deportivos">Deportivos</a>
-      <a href="/casuales" class="activo">Casuales</a>
+      <a href="/casuales" aria-current="page">Casuales</a>
       <a href="/vestir">De vestir</a>
       <a href="/botas">Botas</a>
     </nav>
 
-    <button class="menu-boton" id="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <button class="cs-nav-boton" id="cs-nav-boton" aria-label="Abrir menú" aria-expanded="false">Menú</button>
   </header>
 
-  <main id="vista-modulo" data-modulo="casuales" data-categoria="Casuales" data-autor="Alexis" data-icono="🥿" data-imagen="/images/categoria-casuales.svg">
-    <!-- ==================== BANNER DEL MÓDULO ==================== -->
-    <section class="banner-modulo">
-      <div class="banner-modulo__contenedor">
-        <div class="banner-modulo__info">
-          <nav class="migas-pan" aria-label="Ruta de navegación">
-            <a href="/">Inicio</a>
-            <span class="migas-pan__sep">/</span>
-            <span>Módulos</span>
-            <span class="migas-pan__sep">/</span>
-            <span>Casuales</span>
-          </nav>
-
-          <span class="banner-modulo__badge">MÓDULO CASUALES · INTEGRANTE: ALEXIS · API: /api/casuales</span>
-          <h1>🥿 Calzado Casual</h1>
-          <p class="banner-modulo__desc">
-            Sneakers y calzado urbano versátil para el día a día. Estilo moderno, materiales duraderos
-            y confort garantizado para cada paso en la ciudad.
-          </p>
-
-          <div class="banner-modulo__acciones">
-            <a href="/" class="boton boton--secundario">← Volver al inicio</a>
-            <button type="button" class="boton boton--neon" id="btn-nuevo-producto">+ Registrar nuevo casual</button>
-          </div>
+  <main>
+    <!-- ==================== PORTADA ==================== -->
+    <section class="cs-portada">
+      <div class="cs-portada__texto">
+        <p class="cs-volanta">Colección casual · Nº 02</p>
+        <h1>Domingo<br /><em>en la ciudad.</em></h1>
+        <p class="cs-portada__desc">
+          Sneakers de lona, mocasines de gamuza y slip-on para caminar sin pensar en los pies.
+          Aquí vive todo el calzado casual de la tienda: consúltalo, regístralo y lleva su existencia al día.
+        </p>
+        <div class="cs-portada__acciones">
+          <button type="button" class="cs-boton cs-boton--tinta" id="cs-nuevo">Registrar un modelo</button>
+          <a class="cs-boton cs-boton--linea" href="#cs-catalogo">Ver el catálogo</a>
         </div>
+      </div>
 
-        <div class="banner-modulo__icono">
-          <img src="/images/categoria-casuales.svg" alt="Categoría Casuales" />
-        </div>
+      <div class="cs-portada__arte" aria-hidden="true">
+        <div class="cs-sol"></div>
+        <div class="cs-zapato-grande" id="cs-zapato-portada"></div>
+        <span class="cs-sello">hecho<br />para<br />caminar</span>
       </div>
     </section>
 
-    <!-- ==================== CATÁLOGO DE PRODUCTOS ==================== -->
-    <section class="seccion">
-      <div class="barra-catalogo">
-        <div class="barra-catalogo__busqueda">
-          <span>🔍</span>
-          <input type="search" id="buscar-producto" placeholder="Buscar calzado casual por nombre o descripción…" aria-label="Buscar calzado" />
-        </div>
-        <div class="barra-catalogo__info">
-          <span>Total en este módulo:</span>
-          <span id="contador-productos" class="barra-catalogo__contador">Cargando…</span>
+    <!-- ==================== NÚMEROS ==================== -->
+    <section class="cs-numeros" aria-label="Resumen del catálogo casual">
+      <div class="cs-numero"><span class="cs-numero__valor" id="cs-n-modelos">—</span><span class="cs-numero__etq">modelos</span></div>
+      <div class="cs-numero"><span class="cs-numero__valor" id="cs-n-pares">—</span><span class="cs-numero__etq">pares en tienda</span></div>
+      <div class="cs-numero"><span class="cs-numero__valor" id="cs-n-promedio">—</span><span class="cs-numero__etq">precio promedio</span></div>
+      <div class="cs-numero"><span class="cs-numero__valor" id="cs-n-valor">—</span><span class="cs-numero__etq">valor del inventario</span></div>
+      <div class="cs-numero"><span class="cs-numero__valor" id="cs-n-agotados">—</span><span class="cs-numero__etq">agotados</span></div>
+    </section>
+
+    <!-- ==================== CATÁLOGO ==================== -->
+    <section class="cs-catalogo" id="cs-catalogo">
+      <div class="cs-catalogo__cabeza">
+        <h2>El catálogo</h2>
+        <p id="cs-contador" class="cs-contador">Cargando…</p>
+      </div>
+
+      <div class="cs-filtros">
+        <label class="cs-buscar">
+          <span class="cs-sr">Buscar</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="cs-buscar" placeholder="Buscar por nombre, material o descripción" />
+        </label>
+
+        <div class="cs-estilos" id="cs-estilos" role="group" aria-label="Filtrar por estilo"></div>
+
+        <div class="cs-filtros__fila">
+          <label class="cs-select">
+            <span>Ordenar</span>
+            <select id="cs-orden">
+              <option value="recientes">Más recientes</option>
+              <option value="precio-asc">Precio: menor a mayor</option>
+              <option value="precio-desc">Precio: mayor a menor</option>
+              <option value="nombre">Nombre (A–Z)</option>
+              <option value="existencia">Menos existencia</option>
+            </select>
+          </label>
+          <label class="cs-check">
+            <input type="checkbox" id="cs-con-stock" />
+            <span>Solo con existencia</span>
+          </label>
         </div>
       </div>
 
-      <div class="cuadricula catalogo" id="catalogo-productos">
-        <!-- Renderizado dinámicamente desde /api/casuales -->
-      </div>
+      <div class="cs-rejilla" id="cs-rejilla" aria-live="polite"></div>
     </section>
   </main>
 
-  <!-- ==================== MODAL PARA REGISTRAR CALZADO ==================== -->
-  <div class="modal" id="modal-nuevo-producto" aria-hidden="true" role="dialog" aria-labelledby="modal-titulo">
-    <div class="modal__contenido">
-      <button class="modal__cerrar" id="modal-cerrar" aria-label="Cerrar modal">✕</button>
-
-      <h3 class="modal__titulo" id="modal-titulo">🥿 Registrar Calzado Casual</h3>
-
-      <div class="formulario-alerta" id="modal-alerta" role="alert"></div>
-
-      <form id="form-nuevo-producto" autocomplete="off">
-        <input type="hidden" name="categoria" value="Casuales" />
-
-        <div class="formulario-grupo">
-          <label for="nombre">Nombre del modelo *</label>
-          <input type="text" id="nombre" name="nombre" class="formulario-control" placeholder="Ej. Urban Street V1" required minlength="3" />
-        </div>
-
-        <div class="formulario-grupo">
-          <label for="descripcion">Descripción *</label>
-          <textarea id="descripcion" name="descripcion" class="formulario-control" placeholder="Ej. Sneaker casual de lona transpirable con suela vulcanizada." required minlength="5"></textarea>
-        </div>
-
-        <div class="formulario-fila">
-          <div class="formulario-grupo">
-            <label for="precio">Precio (MXN) *</label>
-            <input type="number" id="precio" name="precio" class="formulario-control" placeholder="Ej. 1499" min="1" step="0.5" required />
-          </div>
-
-          <div class="formulario-grupo">
-            <label for="talla">Talla (MX) *</label>
-            <input type="number" id="talla" name="talla" class="formulario-control" placeholder="Ej. 26" min="18" max="45" step="0.5" required />
-          </div>
-        </div>
-
-        <div class="formulario-grupo">
-          <label for="existencia">Existencia en stock (pares) *</label>
-          <input type="number" id="existencia" name="existencia" class="formulario-control" placeholder="Ej. 8" min="0" step="1" required />
-        </div>
-
-        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
-          <button type="button" class="boton boton--secundario" onclick="document.getElementById('modal-cerrar').click()">Cancelar</button>
-          <button type="submit" class="boton boton--neon">Guardar calzado</button>
-        </div>
-      </form>
+  <!-- ==================== PANEL LATERAL (registrar / editar) ==================== -->
+  <div class="cs-velo" id="cs-velo" hidden></div>
+  <aside class="cs-panel" id="cs-panel" aria-hidden="true" aria-labelledby="cs-panel-titulo" role="dialog">
+    <div class="cs-panel__cabeza">
+      <h3 id="cs-panel-titulo">Registrar un modelo</h3>
+      <button type="button" class="cs-cerrar" id="cs-cerrar" aria-label="Cerrar">×</button>
     </div>
-  </div>
 
-  <!-- ==================== PIE DE PÁGINA ==================== -->
-  <footer class="pie">
-    <div class="pie__contenido">
-      <div class="logo">
-        <img src="/images/logo.svg" alt="Logotipo SneakShop" class="logo__img" />
-        <span class="logo__texto">SNEAK<em>SHOP</em></span>
+    <div class="cs-panel__vista" id="cs-vista-previa" aria-hidden="true"></div>
+
+    <form id="cs-form" novalidate>
+      <p class="cs-alerta" id="cs-alerta" role="alert" hidden></p>
+
+      <label class="cs-campo">
+        <span>Nombre del modelo</span>
+        <input name="nombre" required minlength="3" placeholder="Domingo Loafer" />
+      </label>
+
+      <label class="cs-campo">
+        <span>Descripción</span>
+        <textarea name="descripcion" rows="3" required minlength="5" placeholder="Mocasín de gamuza suave para el fin de semana."></textarea>
+      </label>
+
+      <div class="cs-campos-2">
+        <label class="cs-campo">
+          <span>Estilo</span>
+          <select name="estilo">
+            <option>Sneaker</option>
+            <option>Mocasín</option>
+            <option>Slip-on</option>
+            <option>Lona</option>
+            <option>Náutico</option>
+            <option>Sandalia</option>
+          </select>
+        </label>
+        <label class="cs-campo">
+          <span>Material</span>
+          <input name="material" maxlength="40" placeholder="Gamuza" />
+        </label>
       </div>
 
-      <nav class="pie__enlaces" aria-label="Enlaces del pie">
-        <a href="/">Inicio</a>
-        <a href="/deportivos">Deportivos</a>
-        <a href="/casuales">Casuales</a>
-        <a href="/vestir">De vestir</a>
-        <a href="/botas">Botas</a>
-      </nav>
+      <div class="cs-campos-3">
+        <label class="cs-campo">
+          <span>Precio (MXN)</span>
+          <input name="precio" type="number" min="1" step="0.5" required placeholder="1299" />
+        </label>
+        <label class="cs-campo">
+          <span>Talla (MX)</span>
+          <input name="talla" type="number" min="18" max="45" step="0.5" required placeholder="26" />
+        </label>
+        <label class="cs-campo">
+          <span>Pares</span>
+          <input name="existencia" type="number" min="0" step="1" required placeholder="6" />
+        </label>
+      </div>
+
+      <fieldset class="cs-colores">
+        <legend>Color</legend>
+        <div class="cs-colores__lista" id="cs-colores"></div>
+        <input type="hidden" name="color" value="#C8553D" />
+      </fieldset>
+
+      <div class="cs-panel__pie">
+        <button type="button" class="cs-boton cs-boton--linea" id="cs-cancelar">Cancelar</button>
+        <button type="submit" class="cs-boton cs-boton--tinta" id="cs-guardar">Guardar modelo</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- ==================== PIE ==================== -->
+  <footer class="cs-pie">
+    <p class="cs-pie__grande">Camina<em> despacio.</em></p>
+    <div class="cs-pie__fila">
+      <span>SneakShop 2026 · Módulo Casuales · Alexis</span>
+      <span>API: <code>/api/casuales</code></span>
     </div>
-    <p class="pie__copy">SneakShop 2026 — Vista de Módulo Casuales (Alexis).</p>
   </footer>
 
-  <script src="/js/modulo.js" defer></script>
+  <div class="cs-avisos" id="cs-avisos" aria-live="polite"></div>
+
+  <script src="/js/casuales.js" defer></script>
 </body>
 </html>

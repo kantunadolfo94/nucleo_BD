@@ -1,5 +1,14 @@
 /**
- * Rutas HTTP del módulo `casuales`.
+ * Rutas HTTP del módulo `casuales` (Alexis) — montadas en /api/casuales.
+ *
+ *  GET    /                      lista (admite ?estilo=Sneaker)
+ *  GET    /resumen               números del catálogo
+ *  POST   /                      registra un producto
+ *  GET    /buscar/:campo/:valor  filtra por una propiedad del JSON
+ *  GET    /:id                   consulta por id
+ *  PUT    /:id                   actualiza
+ *  PATCH  /:id/existencia        suma o resta pares ({ "delta": -1 })
+ *  DELETE /:id                   elimina
  */
 import { Router, type NextFunction, type Request, type Response } from "express";
 import { CasualService, CasualValidationError } from "./service";
@@ -15,15 +24,23 @@ const asyncHandler =
     fn(req, res, next).catch(next);
   };
 
+const noEncontrado = (res: Response): void => {
+  res.status(404).json({ ok: false, mensaje: "Producto casual no encontrado" });
+};
+
 casualesRouter.get("/", asyncHandler(async (req, res) => {
-  const categoria = typeof req.query.categoria === "string" ? req.query.categoria : "";
-  const registros = categoria ? await service.filtrarPor("categoria", categoria) : await service.obtenerTodos();
+  const estilo = typeof req.query.estilo === "string" ? req.query.estilo.trim() : "";
+  const registros = estilo ? await service.filtrarPor("estilo", estilo) : await service.obtenerTodos();
   res.json({ ok: true, cantidad: registros.length, data: registros });
+}));
+
+casualesRouter.get("/resumen", asyncHandler(async (_req, res) => {
+  res.json({ ok: true, data: await service.resumen() });
 }));
 
 casualesRouter.post("/", asyncHandler(async (req, res) => {
   const registro = await service.registrar(req.body ?? {});
-  res.status(201).json({ ok: true, mensaje: "Producto registrado", data: registro });
+  res.status(201).json({ ok: true, mensaje: "Producto casual registrado", data: registro });
 }));
 
 casualesRouter.get("/buscar/:campo/:valor", asyncHandler(async (req, res) => {
@@ -35,21 +52,27 @@ casualesRouter.get("/buscar/:campo/:valor", asyncHandler(async (req, res) => {
 
 casualesRouter.get("/:id", asyncHandler(async (req, res) => {
   const registro = await service.obtenerPorId(req.params.id);
-  if (!registro) { res.status(404).json({ ok: false, mensaje: "Producto no encontrado" }); return; }
+  if (!registro) return noEncontrado(res);
   res.json({ ok: true, data: registro });
 }));
 
 casualesRouter.put("/:id", asyncHandler(async (req, res) => {
   const cambios: ProductoUpdate = req.body ?? {};
   const registro = await service.actualizar(req.params.id, cambios);
-  if (!registro) { res.status(404).json({ ok: false, mensaje: "Producto no encontrado" }); return; }
-  res.json({ ok: true, mensaje: "Producto actualizado", data: registro });
+  if (!registro) return noEncontrado(res);
+  res.json({ ok: true, mensaje: "Producto casual actualizado", data: registro });
+}));
+
+casualesRouter.patch("/:id/existencia", asyncHandler(async (req, res) => {
+  const registro = await service.ajustarExistencia(req.params.id, req.body?.delta);
+  if (!registro) return noEncontrado(res);
+  res.json({ ok: true, mensaje: "Existencia actualizada", data: registro });
 }));
 
 casualesRouter.delete("/:id", asyncHandler(async (req, res) => {
   const eliminado = await service.eliminar(req.params.id);
-  if (!eliminado) { res.status(404).json({ ok: false, mensaje: "Producto no encontrado" }); return; }
-  res.json({ ok: true, mensaje: "Producto eliminado" });
+  if (!eliminado) return noEncontrado(res);
+  res.json({ ok: true, mensaje: "Producto casual eliminado" });
 }));
 
 casualesRouter.use((error: unknown, _req: Request, res: Response, _next: NextFunction): void => {
