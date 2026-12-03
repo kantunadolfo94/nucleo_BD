@@ -1,61 +1,70 @@
-# 🗂️ Módulo `casuales` — asignado a **Alexis**
+# 🥿 Módulo `casuales` — Alexis
 
-Rama de trabajo: `casuales` (crear desde `main`).
-Trabaja ÚNICAMENTE dentro de `src/modules/casuales/`.
+Rama de trabajo: `casuales`. Administra el calzado **casual** de SneakShop
+(sneakers, mocasines, slip-on, lona, náuticos y sandalias) sobre la tabla
+compartida `records`, a través de `ModuleRepository`.
 
-## ¿Qué hace este módulo?
+## Archivos
 
-Administra las categorías de calzado casual de la tienda (nombre, descripción e imagen).
+| Archivo | Qué hace |
+|---------|----------|
+| `types.ts` | Tipo `Producto`, la categoría fija `Casuales` y la lista de estilos. |
+| `service.ts` | `CasualService`: validaciones, CRUD, ajuste de existencias y resumen. |
+| `routes.ts` | `casualesRouter`, montado en `/api/casuales`. |
+| `demo.ts` | Demostración en consola: `npm run demo:casuales`. |
 
-## Tu contenido JSON sugerido
+Vista web: `public/casuales.html` + `public/css/casuales.css` + `public/js/casuales.js`
+(tema propio, no usa `styles.css` ni `modulo.js`).
+
+## Contenido JSON
 
 ```json
 {
-  "nombre": "Casuales",
-  "descripcion": "Zapatos casuales para el día a día.",
-  "imagen": "/images/categoria-casuales.svg"
+  "nombre": "Domingo Loafer",
+  "descripcion": "Mocasín de gamuza suave para el fin de semana.",
+  "categoria": "Casuales",
+  "precio": 1299,
+  "talla": 26,
+  "existencia": 5,
+  "estilo": "Mocasín",
+  "color": "#B5713E",
+  "material": "Gamuza"
 }
 ```
 
-## Pasos para desarrollarlo (copia el patrón de `deportivos`)
+| Campo | Regla |
+|-------|-------|
+| `nombre` | Obligatorio, 3 caracteres o más. |
+| `descripcion` | Obligatoria, 5 caracteres o más. |
+| `categoria` | Solo `"Casuales"`. Si no se envía, el servicio la pone. |
+| `precio` | Número mayor a 0. |
+| `talla` | Número entre 18 y 45 (MX). |
+| `existencia` | Entero de 0 en adelante. |
+| `estilo` | Opcional: Sneaker, Mocasín, Slip-on, Lona, Náutico o Sandalia. |
+| `color` | Opcional: hexadecimal `#RRGGBB`. |
+| `material` | Opcional: hasta 40 caracteres. |
 
-1. Crea en esta carpeta:
-   - `types.ts` → interfaz `Categoria` + validaciones de nombre.
-   - `service.ts` → clase `CasualService` con CRUD.
-   - `routes.ts` → `export const casualesRouter = Router();`
-   - `demo.ts` → demostración completa en consola.
+Los campos que no estén en esta lista se descartan antes de guardar.
 
-2. En tu servicio usa el repositorio compartido:
+## Endpoints
 
-   ```ts
-   import { ModuleRepository } from "../../core/ModuleRepository";
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| GET | `/api/casuales` | Lista todo (admite `?estilo=Sneaker`). |
+| GET | `/api/casuales/resumen` | Modelos, pares, agotados, valor del inventario, precios, tallas y estilos. |
+| POST | `/api/casuales` | Registra un modelo. |
+| GET | `/api/casuales/buscar/:campo/:valor` | Filtra por `nombre`, `precio`, `talla`, `existencia`, `estilo`, `color` o `material`. |
+| GET | `/api/casuales/:id` | Consulta por id. |
+| PUT | `/api/casuales/:id` | Actualiza (mezcla los campos enviados). |
+| PATCH | `/api/casuales/:id/existencia` | Suma o resta pares: `{ "delta": -1 }`. No baja de 0. |
+| DELETE | `/api/casuales/:id` | Elimina. |
 
-   const repo = new ModuleRepository<Categoria>(
-     "casuales",
-     process.env.AUTOR_CASUALES ?? "Alexis",
-   );
-   ```
+## Probar
 
-3. Pide al líder (Adolfo) que agregue en `src/server.ts`:
+```bash
+npm run demo:casuales   # CRUD completo en consola
+npm run dev             # y abrir http://localhost:3000/casuales
+```
 
-   ```ts
-   import { casualesRouter } from "./modules/casuales/routes";
-   app.use("/api/casuales", casualesRouter);
-   ```
-
-4. Agrega al `.env` (local): `AUTOR_CASUALES=Alexis`
-
-## Endpoints sugeridos
-
-- `GET /api/casuales`
-- `POST /api/casuales`
-- `GET /api/casuales/buscar/:campo/:valor`
-- `GET /api/casuales/:id`
-- `PUT /api/casuales/:id`
-- `DELETE /api/casuales/:id`
-
-## Reglas
-
-- ❌ NO modifiques `package.json`, `src/server.ts`, `src/core/`, `src/config/`, `src/db/` ni módulos de otros.
-- ✅ SÍ usa `ModuleRepository` y la tabla compartida `records`.
-- ✅ SÍ documenta tus cambios en el Pull Request.
+Sin Turso, se puede probar con una base local poniendo
+`TURSO_DATABASE_URL=file:local.db` en `.env`.
