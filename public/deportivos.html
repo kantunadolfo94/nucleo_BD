@@ -7,6 +7,192 @@
   <meta name="description" content="Vista del módulo de calzado deportivo en SneakShop. Consulta el catálogo y gestiona productos." />
   <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
   <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+  /* ===== DISEÑO PERSONALIZADO: DEPORTIVOS ===== */
+
+  body {
+    background: #090911;
+    color: #f5f3ff;
+  }
+
+  /* Encabezado */
+  .encabezado {
+    background: #080811;
+    border-bottom: 1px solid #29233d;
+  }
+
+  .logo__texto em {
+    color: #a855f7;
+  }
+
+  .menu a.activo {
+    color: #d8b4fe;
+    background: #35145d;
+    border-bottom: 3px solid #a855f7;
+  }
+
+  /* Banner principal */
+  .banner-modulo {
+    background:
+      radial-gradient(ellipse at 85% 50%, #48118b 0%, transparent 45%),
+      linear-gradient(110deg, #090911, #171027 65%, #260b46);
+    border-bottom: 1px solid #392052;
+  }
+
+  .banner-modulo__info h1 {
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+  }
+
+  .banner-modulo__info h1::first-letter {
+    color: #c084fc;
+  }
+
+  .banner-modulo__desc {
+    color: #d1c9e3;
+  }
+
+  .banner-modulo__badge {
+    background: linear-gradient(90deg, #5815a8, #8b25ed);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .banner-modulo__icono img {
+    width: 100%;
+    max-width: 430px;
+    filter: drop-shadow(0 0 25px #8b25ed80);
+  }
+
+  /* Botones */
+  .boton--neon {
+    background: linear-gradient(100deg, #7c22e8, #a020f0);
+    border: 1px solid #c084fc;
+    color: white;
+    box-shadow: 0 0 15px #9333ea55;
+    transition: 0.3s;
+  }
+
+  .boton--neon:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #a855f7aa;
+  }
+
+  /* Catálogo */
+  .seccion {
+    background: #090911;
+  }
+
+  .barra-catalogo {
+    background: #151322;
+    border: 1px solid #39314e;
+    border-radius: 14px;
+    padding: 15px;
+  }
+
+  .barra-catalogo__busqueda input {
+    background: #211e30;
+    color: white;
+    border: 1px solid #51436b;
+    border-radius: 10px;
+  }
+
+  .barra-catalogo__busqueda input::placeholder {
+    color: #aaa1bb;
+  }
+
+  .texto-destacado {
+  color: #a855f7;
+  }
+
+  .barra-catalogo__contador {
+    background: #7c22e8;
+    color: white;
+    padding: 6px 13px;
+    border-radius: 10px;
+  }
+
+  /* Tarjetas de productos */
+  #catalogo-productos > * {
+    background: #171624;
+    border: 1px solid #403653;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  #catalogo-productos > *:hover {
+    transform: translateY(-6px);
+    border-color: #a855f7;
+    box-shadow: 0 8px 25px #8b25ed30;
+  }
+
+  /* Modal */
+  .modal__contenido {
+    background: #171624;
+    color: white;
+    border: 1px solid #9333ea;
+    border-radius: 18px;
+    box-shadow: 0 0 30px #8b25ed35;
+  }
+
+  .modal__titulo {
+    color: #e9d5ff;
+  }
+
+  .formulario-grupo label {
+    color: #f3e8ff;
+  }
+
+  .formulario-control {
+    background: #242236;
+    color: white;
+    border: 1px solid #51436b;
+    border-radius: 9px;
+  }
+
+  .formulario-control:focus {
+    outline: none;
+    border-color: #a855f7;
+    box-shadow: 0 0 0 3px #9333ea30;
+  }
+
+  .formulario-control::placeholder {
+    color: #aaa1bb;
+  }
+
+  /* Pie de página */
+  .pie {
+    background: #080811;
+    border-top: 1px solid #49305e;
+  }
+
+  .pie__copy {
+    color: #aaa1bb;
+  }
+
+  /* Adaptación a celulares */
+  @media (max-width: 768px) {
+    .banner-modulo__contenedor {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .banner-modulo__icono img {
+      max-width: 280px;
+    }
+
+    .banner-modulo__acciones {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .formulario-fila {
+      flex-direction: column;
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -42,15 +228,17 @@
           </nav>
 
           <span class="banner-modulo__badge">MÓDULO DEPORTIVOS · LÍDER: ADOLFO · API: /api/deportivos</span>
-          <h1>👟 Calzado Deportivo</h1>
+          <h1>Corre, entrena, <span class="texto-destacado">domina</span></h1>
           <p class="banner-modulo__desc">
-            Diseñados para máximo rendimiento, ligereza y confort superior en cada entrenamiento y carrera.
-            Esta vista consulta directamente la base de datos de Turso mediante la API REST del módulo.
+            Calzado deportivo para cada ritmo: running, entrenamiento y uso diario.
+            Registra y actualiza tu catálogo desde aquí.
           </p>
 
           <div class="banner-modulo__acciones">
             <a href="/" class="boton boton--secundario">← Volver al inicio</a>
-            <button type="button" class="boton boton--neon" id="btn-nuevo-producto">+ Registrar nuevo deportivo</button>
+            <button type="button" class="boton boton--neon" id="btn-nuevo-producto">
+  + Registrar nuevo deportivo
+</button>
           </div>
         </div>
 
@@ -90,6 +278,24 @@
 
       <form id="form-nuevo-producto" autocomplete="off">
         <input type="hidden" name="categoria" value="Deportivos" />
+
+        <div class="formulario-fila">
+          <div class="formulario-grupo">
+            <label for="marca">Marca *</label>
+            <input type="text" id="marca" name="marca" class="formulario-control" placeholder="Ej. Nike" required />
+          </div>
+        
+          <div class="formulario-grupo">
+            <label for="color">Color *</label>
+            <input type="text" id="color" name="color" class="formulario-control" placeholder="Ej. Azul con detalles naranjas" required />
+          </div>
+        </div>
+
+          <div class="formulario-grupo">
+            <label for="imagen">Imagen del calzado *</label>
+            <input type="text" id="imagen" name="imagen" class="formulario-control" placeholder="Ej. /images/deportivo1.jpg" required />
+          </div>
+
 
         <div class="formulario-grupo">
           <label for="nombre">Nombre del modelo *</label>
